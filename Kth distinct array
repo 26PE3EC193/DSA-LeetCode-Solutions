@@ -1,0 +1,21 @@
+char* kthDistinct(char** arr, int arrSize, int k) {
+    int count = 0;
+
+    for (int i = 0; i < arrSize; i++) {
+        int freq = 0;
+        for (int j = 0; j < arrSize; j++) {
+            if (strcmp(arr[i], arr[j]) == 0) {
+                freq++;
+            }
+        }
+
+        // distinct ante okkasari matrame vachindi
+        if (freq == 1) {
+            count++;
+            if (count == k) {
+                return arr[i];
+            }
+        }
+    }
+    return "";
+}
